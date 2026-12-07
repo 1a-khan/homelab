@@ -27,16 +27,6 @@
         group: root
         mode: '0700'
 
-    - name: Check existing baseline
-      ansible.builtin.stat:
-        path: /var/lib/wazuh-notify/delivered.sqlite3
-      register: wazuh_notify_state
-
-    - name: Baseline current findings once without sending backlog
-      ansible.builtin.command: /usr/local/sbin/security-wazuh-notify --baseline
-      when: not wazuh_notify_state.stat.exists
-      changed_when: true
-
     - name: Install notification service
       ansible.builtin.copy:
         dest: /etc/systemd/system/wazuh-telegram.service
@@ -45,7 +35,7 @@
         mode: '0644'
         content: |
           [Unit]
-          Description=Notify new Wazuh Critical/High findings through private n8n
+          Description=Daily Wazuh Notion investigation and Telegram digest
           Wants=network-online.target
           After=network-online.target docker.service
 
@@ -60,9 +50,9 @@
           PrivateTmp=true
           ProtectHome=true
           ProtectSystem=strict
-          TimeoutStartSec=240
+          TimeoutStartSec=2h
 
-    - name: Install five minute timer
+    - name: Install daily Berlin timer
       ansible.builtin.copy:
         dest: /etc/systemd/system/wazuh-telegram.timer
         owner: root
@@ -70,12 +60,12 @@
         mode: '0644'
         content: |
           [Unit]
-          Description=Check Wazuh vulnerability inventory every five minutes
+          Description=Reconcile Wazuh security tasks daily at 18:00 Berlin
 
           [Timer]
-          OnCalendar=*:0/5
+          OnCalendar=*-*-* 18:00:00 Europe/Berlin
           Persistent=true
-          RandomizedDelaySec=15
+          AccuracySec=1s
 
           [Install]
           WantedBy=timers.target

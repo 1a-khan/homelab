@@ -73,3 +73,17 @@ private/
 .idea/
 .vscode/
 .DS_Store
+
+# Internal operator material: local files are retained for private backups.
+# Publication requires an explicit decision, not just removal of secret values.
+/AGENTS.md
+/docs/
+/n8n/
+/scripts/*
+!/scripts/security-check-public-repo.sh
+!/scripts/security-install-gitleaks.sh
+/ansible/*
+!/ansible/inventory.example.ini
+!/ansible/group_vars/
+/ansible/group_vars/*
+!/ansible/group_vars/*.example.yml

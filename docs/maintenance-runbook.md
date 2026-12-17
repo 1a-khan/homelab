@@ -86,6 +86,32 @@ put key values in command arguments. Do not paste keys into chat, command lines,
 logs, or documentation. Verify `Sealed false` before expecting secret-dependent
 applications and External Secrets reconciliation to recover.
 
+If the store still reports an error from the sealed interval, request a provider
+recheck, then wait for it to be Ready **before** refreshing dependent secrets:
+
+```bash
+kubectl --kubeconfig kubeconfig annotate clustersecretstore openbao \
+  force-sync="$(date +%s)" --overwrite
+kubectl --kubeconfig kubeconfig wait --for=condition=Ready \
+  clustersecretstore/openbao --timeout=90s
+```
+
+For each affected ExternalSecret referencing that store, replace the namespace
+and resource name below. These annotations request reconciliation without
+printing or manually replacing secret values:
+
+```bash
+kubectl --kubeconfig kubeconfig -n YOUR_APP_NAMESPACE annotate externalsecret \
+  YOUR_EXTERNAL_SECRET force-sync="$(date +%s)" --overwrite
+kubectl --kubeconfig kubeconfig -n YOUR_APP_NAMESPACE wait --for=condition=Ready \
+  externalsecret/YOUR_EXTERNAL_SECRET --timeout=90s
+```
+
+Do not force-refresh unrelated dynamic credential generators as part of this
+procedure. Check application readiness and a read-only functional request after
+secret synchronization; retained Kubernetes Secrets can let a pod run even while
+its ExternalSecret status reports a provider error.
+
 ## n8n: server, worker and runners
 
 All three components must use matching versions. Review vendor release notes
@@ -248,9 +274,11 @@ database-restore procedure is still required before treating rollback as rehears
 - Monitoring token: saved via `python3 scripts/cloudflare-store-monitoring-token.py`.
   The token is entered at a hidden prompt, validated, stored in a separate
   OpenBao path, and read back for verification without printing it.
-- **No server kernel installation or reboot was performed in this session.**
-  The loaded kernel was older than an already installed newer kernel; reboot
-  remained pending. Installed, running and recommended versions are distinct.
+- No kernel was installed during the initial application maintenance. A later
+  user-authorized reboot activated the newer kernel that Ubuntu had already
+  installed. The user unsealed OpenBao locally afterward. Exact kernel versions,
+  timings and recovery evidence are in the private reboot report. Installed,
+  running and recommended versions are distinct.
 
 The actual session used imperative scale/image operations during maintenance.
 Argo CD reconciliation caused additional restarts; the GitOps stages above are

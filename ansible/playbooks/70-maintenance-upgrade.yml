@@ -58,7 +58,7 @@
         state: directory
         owner: root
         group: root
-        mode: "0750"
+        mode: "0700"
       loop:
         - pre
         - post
@@ -119,13 +119,13 @@
         path: "{{ maintenance_remote_report_dir }}"
         dest: "{{ maintenance_remote_archive }}"
         format: gz
-        mode: "0640"
+        mode: "0600"
 
     - name: Ensure local report directory exists
       ansible.builtin.file:
         path: "{{ maintenance_report_root }}"
         state: directory
-        mode: "0755"
+        mode: "0700"
       delegate_to: localhost
       become: false
 

@@ -1,0 +1,15 @@
+[extend]
+useDefault = true
+
+# Reviewed 2026-12-17: these configuration fields hold SHA-256 digests of
+# API keys, not plaintext authentication keys. Keep the exception limited to
+# this field, hexadecimal digest shape, and these two configuration paths.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Flowloom API-key SHA-256 digests, reviewed field only"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^kubernetes/apps/flowloom/overlays/(prod|staging)/environment\.json$''']
+regexes = ['''^\s*"key_sha256"\s*:\s*"[a-f0-9]{64}"\s*,?\s*$''']

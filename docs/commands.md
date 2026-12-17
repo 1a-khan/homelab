@@ -187,9 +187,12 @@ After finding the OpenBao container name:
 
 ```bash
 docker inspect <openbao-container> --format '{{json .Mounts}}'
-docker inspect <openbao-container> --format '{{range .Config.Env}}{{println .}}{{end}}'
+docker inspect <openbao-container> --format '{{range .Config.Env}}{{println .}}{{end}}' | cut -d= -f1
 docker logs --tail 100 <openbao-container>
 ```
+
+The environment command lists names only. Full environment values and raw logs
+can contain secrets; keep log inspection local and never publish those values.
 
 ## 16. OpenBao Snapshot And Restore
 

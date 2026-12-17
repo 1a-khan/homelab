@@ -49,6 +49,8 @@ Useful starting points:
 - [Security monitoring and vulnerability reports](docs/security-monitoring.md)
 - [Local security VM](docs/security-vm.md)
 - [Operational commands and maintenance](docs/commands.md)
+- [Repeatable maintenance and update procedures](docs/maintenance-runbook.md)
+- [Public repository safety and secret checks](docs/public-repository-safety.md)
 
 ## Using this repository
 

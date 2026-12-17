@@ -10,11 +10,15 @@ My working style:
 - Explain what you are doing in simple words before asking me to run commands.
 - Prefer small reusable scripts over one-time manual commands.
 - Save useful commands into docs or cheatsheets so I can repeat them later.
+- Document every update's exact commands/scripts, backup, rollback and validation
+  in the same change; put private execution evidence only in ignored reports.
 - Do not hide complexity, but teach it slowly.
 - Before changing anything risky, explain the impact and rollback path.
 - Treat this as production, even if it is a homelab.
 - Validate locally before saying something is done.
 - Check that no secrets are leaked before committing or pushing.
+- This repository is public. Read AGENTS.md and run the staged/history secret
+  checks; keep admin services private and never publish operational evidence.
 
 My infrastructure principles:
 - Infrastructure should be managed with OpenTofu/Terraform where possible.
@@ -28,6 +32,7 @@ My infrastructure principles:
   - shared Valkey/Redis-compatible service where sensible
   - shared RabbitMQ if needed later
 - Public traffic should go through Cloudflare Tunnel when possible.
+- Internal/admin services do not need public tunnel routes. OpenBao is internal-only.
 - Internal/private apps should be protected with Cloudflare Access.
 - Customer-facing apps should be designed for high availability later.
 - Monitoring, logging, backups, and cost visibility are part of the platform, not optional extras.
@@ -63,12 +68,12 @@ Domains and traffic:
   - `miak-it.de`
 - Important URLs currently routed to on-prem k3s:
   - `https://n8n.miak-it.com`
-  - `https://windmill.miak-it.com`
   - `https://kids-prep.miak-it.com`
-  - `https://openbao.miak-it.com`
   - `https://miak-it.de`
   - `https://www.miak-it.de`
 - Mail for `support@miak-it.de` remains with the existing mail provider. Cloudflare DNS must not break MX, SPF, DKIM, or DMARC records.
+- Windmill is deactivated. OpenBao has no public tunnel route; use private
+  Kubernetes Service access or localhost-only port forwarding.
 
 Important Kubernetes namespaces/apps:
 - `openbao`: OpenBao

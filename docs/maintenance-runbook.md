@@ -72,6 +72,20 @@ the new kernel cannot boot, use the console/bootloader to select the previous
 kernel; package upgrades may require separate recovery from backups. Do not
 remove old kernels as part of this generic procedure.
 
+OpenBao uses a 3-of-5 Shamir seal in this deployment. Have three distinct keys
+available privately before a server reboot. After Kubernetes and the OpenBao pod
+return, check status and, if sealed, unseal from your local interactive terminal:
+
+```bash
+kubectl --kubeconfig kubeconfig -n openbao exec openbao-0 -- bao status
+bash scripts/openbao-unseal-k3s.sh
+```
+
+The helper invokes OpenBao's own hidden terminal prompt three times; it does not
+put key values in command arguments. Do not paste keys into chat, command lines,
+logs, or documentation. Verify `Sealed false` before expecting secret-dependent
+applications and External Secrets reconciliation to recover.
+
 ## n8n: server, worker and runners
 
 All three components must use matching versions. Review vendor release notes

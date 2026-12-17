@@ -130,7 +130,7 @@ spec:
     targetRevision: main
     path: kubernetes/apps/windmill
     directory:
-      include: '{namespace.yml,external-secret.yml,windmill.yml,ingress.yml}'
+      include: '{namespace.yml,external-secret.yml,windmill.yml}'
   destination:
     server: https://kubernetes.default.svc
     namespace: windmill

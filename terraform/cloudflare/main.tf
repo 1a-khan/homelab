@@ -66,10 +66,6 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab" {
         service  = "http://traefik.kube-system.svc.cluster.local:80"
       },
       {
-        hostname = "windmill.${var.cloudflare_prod_zone_name}"
-        service  = "http://traefik.kube-system.svc.cluster.local:80"
-      },
-      {
         hostname = "penpot.${var.cloudflare_prod_zone_name}"
         service  = "http://traefik.kube-system.svc.cluster.local:80"
       },

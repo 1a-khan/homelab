@@ -46,10 +46,6 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab" {
         service  = "http://traefik.kube-system.svc.cluster.local:80"
       },
       {
-        hostname = "openbao.${var.cloudflare_zone_name}"
-        service  = "http://traefik.kube-system.svc.cluster.local:80"
-      },
-      {
         hostname = "n8n.${var.cloudflare_zone_name}"
         service  = "http://traefik.kube-system.svc.cluster.local:80"
       },
@@ -59,10 +55,6 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "homelab" {
       },
       {
         hostname = "n8n.${var.cloudflare_prod_zone_name}"
-        service  = "http://traefik.kube-system.svc.cluster.local:80"
-      },
-      {
-        hostname = "openbao.${var.cloudflare_prod_zone_name}"
         service  = "http://traefik.kube-system.svc.cluster.local:80"
       },
       {

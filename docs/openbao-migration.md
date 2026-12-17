@@ -1,5 +1,10 @@
 # OpenBao Migration
 
+Historical migration runbook. On 2026-12-17, both OpenBao public Cloudflare
+tunnel routes were removed. Do not repeat the production DNS/tunnel cutover
+below for the current internal-only deployment. See
+[OpenBao Daily Admin](commands.md#openbao-daily-admin) for private access.
+
 Goal: migrate the existing `openbao.miak-it.com` service from the Hetzner VPS to the on-prem k3s cluster with complete data.
 
 The safe order is:

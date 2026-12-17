@@ -231,10 +231,20 @@ scripts/openbao-test-user-login-k3s.sh laptop
 
 ## OpenBao Daily Admin
 
-Production UI:
+OpenBao is internal-only. Its public Cloudflare tunnel routes were removed on
+2026-12-17. Kubernetes applications use
+`http://openbao.openbao.svc.cluster.local:8200`.
+
+For local administration, keep this command running in a separate terminal:
+
+```bash
+kubectl --kubeconfig kubeconfig -n openbao port-forward --address 127.0.0.1 svc/openbao 18200:8200
+```
+
+Local UI:
 
 ```text
-https://openbao.miak-it.com/ui/
+http://127.0.0.1:18200/ui/
 ```
 
 Check status from inside k3s:
@@ -243,13 +253,20 @@ Check status from inside k3s:
 kubectl exec -n openbao openbao-0 -- bao status
 ```
 
-Use the CLI through the public production hostname:
+Use the CLI through that private port-forward:
 
 ```bash
-export BAO_ADDR="https://openbao.miak-it.com"
+export BAO_ADDR="http://127.0.0.1:18200"
 bao login
 bao status
 ```
+
+Legacy Flowloom bootstrap scripts still generate environment files referencing
+`https://openbao.miak-it.com`. For clients on this laptop, set `OPENBAO_ADDR` to
+`http://127.0.0.1:18200` while the port-forward is running. Off-cluster workers
+need a private network connection; a loopback address on another machine does
+not reach this laptop. The in-cluster Flowloom configurations already use the
+internal Kubernetes Service and need no change.
 
 Use the CLI through Kubernetes exec. This avoids Cloudflare/browser/session issues. Prefer logging in as `admin`; use a root token only for break-glass recovery.
 
